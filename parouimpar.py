@@ -1,4 +1,4 @@
-#programa pra verificar se o número é ímpar ou par
+#verificador se o número é ímpar ou par
 
 import time
 
