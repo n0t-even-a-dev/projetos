@@ -1,4 +1,4 @@
-#autoclicker simples em python, feio, mas completamente funcional
+#autoclicker simples em python, completamente funcional
 #um dos códigos mais limpos que eu já fiz
 
 
