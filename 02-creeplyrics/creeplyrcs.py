@@ -1,6 +1,3 @@
-#código simples, mas antigo e todo fudido que roda Creep do Radiohead e mostra a letra
-
-
 import sys
 import os
 import tkinter as tk
@@ -8,9 +5,6 @@ import pygame
 from PIL import Image, ImageTk
 from pathlib import Path
 
-
-
-# Caminhos da música e do fundo
 try:
     musica_path = Path(sys._MEIPASS) / "Radiohead - Creep.mp3"
     fundo_path = Path(sys._MEIPASS) / "bocchi.jpg"
@@ -20,14 +14,10 @@ except AttributeError:
     fundo_path = Path(__file__).parent / "bocchi.jpg"
     icone_path = Path(__file__).parent / "engrenagem.png"
 
-
-# Inicializar Pygame e tocar música
 pygame.mixer.init()
 pygame.mixer.music.load(musica_path)
 pygame.mixer.music.play()
 
-
-# Criar janela Tkinter
 janela = tk.Tk()
 janela.geometry("500x400")
 janela.resizable(False, False)
@@ -36,18 +26,12 @@ icone = tk.PhotoImage(file=icone_path)
 janela.iconphoto(True, icone)
 janela.eval('tk::PlaceWindow . center')
 
-
-# Carregar imagem de fundo no tamanho da janela
 img_base = Image.open(fundo_path).resize((500, 400))
 foto = ImageTk.PhotoImage(img_base)
 
-
-# Fundo
 label_fundo = tk.Label(janela, image=foto)
 label_fundo.place(x=0, y=0, relwidth=1, relheight=1)
 
-
-# Letra
 label = tk.Label(
     janela,
     font=("Arial", 25, "italic"),
@@ -56,13 +40,9 @@ label = tk.Label(
 )
 label.place(relx=0.5, rely=0.5, anchor="center")
 
-
-# Mudar frase
 def mudar(frase):
     label.config(text=frase)
 
-
-# Tempos da música
 letra = [
     (0, "♫"),
     (18600, "When you were here before"),
@@ -103,11 +83,7 @@ letra = [
     (221500, "I don't belong here")
 ]
 
-
-# Agendar letras
 for tempo, frase in letra:
     janela.after(tempo, mudar, frase)
 
-
-# Executar
 janela.mainloop()

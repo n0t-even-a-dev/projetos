@@ -1,5 +1,3 @@
-#verificador se o número é ímpar ou par
-
 import time
 
 while True:
@@ -30010,6 +30008,3 @@ while True:
     if encontrado == False:
         print('your alone on this one vro 😭🙏')
     time.sleep(1)
-
-
-#🥀

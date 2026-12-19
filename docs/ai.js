@@ -1,8 +1,6 @@
 const PIECE_VALUES = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 const FILES = "abcdefgh";
 
-// Tempo total (ms) que o bot pode gastar procurando mates em 2 turnos.
-// Aumente para um bot mais "esperto", diminua se o jogo ficar pesado.
 const SEARCH_TIME_MS = 350;
 
 function squareAt(row, col) {
@@ -13,15 +11,10 @@ function timeIsUp(budget) {
   return Date.now() >= budget.until;
 }
 
-// Lances brancos que dão xeque-mate. O SAN já traz "#", então não precisa
-// jogar e desfazer cada lance (muito mais rápido).
 function mateMoves(chess) {
   return chess.moves({ verbose: true }).filter((m) => m.san.endsWith("#"));
 }
 
-// Posição com as brancas para jogar. Conta quantos primeiros lances das
-// brancas levam a um mate em 1 depois de uma resposta das pretas.
-// Quanto maior o número, mais fácil é para o jogador achar o caminho.
 function countWhiteMateInTwoTurns(chess, budget) {
   let firstMoves = 0;
   let lines = 0;
@@ -53,7 +46,6 @@ function countWhiteMateInTwoTurns(chess, budget) {
   return { firstMoves, lines };
 }
 
-// Nota heurística: quanto maior, mais fácil para as brancas se aproveitarem.
 function whiteOpportunityAfter(chess, blackMove) {
   chess.move(blackMove);
   const board = chess.board();
@@ -76,17 +68,14 @@ function whiteOpportunityAfter(chess, blackMove) {
         const value = PIECE_VALUES[piece.type];
         if (chess.isAttacked(square, "w")) {
           attackedScore += value * 10;
-          // peça atacada e sem defesa = presente para as brancas
           if (!chess.isAttacked(square, "b")) attackedScore += value * 25;
         }
       } else if (piece.type !== "k" && chess.isAttacked(square, "b")) {
-        // pretas ameaçando peças brancas distraem o jogador: pequena penalidade
         threatPenalty += PIECE_VALUES[piece.type] * 8;
       }
     }
   }
 
-  // Casas de fuga do rei preto: quanto menos, mais perto do mate.
   let flightSquares = 0;
   if (kingPos) {
     for (let dr = -1; dr <= 1; dr += 1) {
@@ -106,7 +95,7 @@ function whiteOpportunityAfter(chess, blackMove) {
   if (blackMove.captured) base -= PIECE_VALUES[blackMove.captured] * 100;
   if (blackMove.promotion) base -= PIECE_VALUES[blackMove.promotion] * 100;
   if (blackMove.flags.includes("k") || blackMove.flags.includes("q")) {
-    base -= 300; // roque deixa o rei seguro
+    base -= 300;
   }
 
   let bestScore = base;
@@ -166,8 +155,6 @@ export function chooseSelfMatingMove(chess, random = Math.random) {
     if (mates > 0) immediateMates.push({ move, mates });
   }
 
-  // 1) Brancas dão mate no próximo lance. Escolhe o lance que deixa o MAIOR
-  //    número de mates possíveis (mais fácil de o jogador encontrar).
   if (immediateMates.length > 0) {
     const most = Math.max(...immediateMates.map((entry) => entry.mates));
     const best = immediateMates.filter((entry) => entry.mates === most);
@@ -187,8 +174,6 @@ export function chooseSelfMatingMove(chess, random = Math.random) {
       [searchMoves[otherIndex], searchMoves[index]];
   }
 
-  // 2) Mate em 2 turnos. Cada candidato recebe uma fatia justa do tempo e
-  //    ganha nota pelo número de caminhos que as brancas têm até o mate.
   const deadline = Date.now() + SEARCH_TIME_MS;
   const scored = [];
 
@@ -211,7 +196,6 @@ export function chooseSelfMatingMove(chess, random = Math.random) {
     });
   }
 
-  // 3) Ordena: mais caminhos de mate > mais linhas de mate > melhor heurística.
   scored.sort(
     (a, b) =>
       b.firstMoves - a.firstMoves ||

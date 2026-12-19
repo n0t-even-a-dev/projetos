@@ -1,7 +1,3 @@
-#autoclicker simples em python, completamente funcional
-#um dos códigos mais limpos que eu já fiz
-
-
 import sys
 import tkinter as tk
 import time
@@ -13,9 +9,6 @@ from PIL import Image, ImageTk
 from pathlib import Path
 from win11toast import toast
 
-
-###PATHS###
-
 try:
     fundo_path = Path(sys._MEIPASS) / "gamingnigga.jpg"
     ico_path = Path(sys._MEIPASS) / "mouseico.ico"
@@ -24,15 +17,9 @@ except AttributeError:
     fundo_path = Path(__file__).parent / "gamingnigga.jpg"
     ico_path = Path(__file__).parent / "mouseico.ico"
 
-
-###VARIÁVEIS###
-
 velocidade = 0.1
 ativo = threading.Event()
 pydirectinput.PAUSE = 0
-
-
-###TKINTER E ESTRUTURA###
 
 janela = tk.Tk()
 janela.geometry("500x400")
@@ -42,14 +29,12 @@ janela.eval('tk::PlaceWindow . center')
 janela.protocol("WM_DELETE_WINDOW", janela.destroy)
 janela.iconbitmap(ico_path)
 
-
 img = Image.open(fundo_path).resize((500, 400))
 imagem_fundo = ImageTk.PhotoImage(img)
 
 label_fundo = tk.Label(janela, image=imagem_fundo)
 label_fundo.place(x=0, y=0, relwidth=1, relheight=1)
 label_fundo.lower()
-
 
 def definir_velocidade():
     global velocidade
@@ -64,16 +49,13 @@ def definir_velocidade():
     velocidade = segundos + (milissegundos / 1000)
     marcador.config(text=f"Velocidade: {velocidade}s")
 
-
 def apenas_numeros(valor):
     if valor.isdigit() or valor == "":
         return True
     else: 
         return False
 
-
 validacao = janela.register(apenas_numeros)
-
 
 entrada_segundos = tk.Entry(
     janela,
@@ -148,9 +130,6 @@ tuto = tk.Label(
 )
 tuto.place(x=80, y=80)
 
-
-###SEILA###
-
 def ligar():
     if ativo.is_set():
         return
@@ -163,7 +142,6 @@ def ligar():
         "app_id": "Simple Autoclicker",
         "icon": str(ico_path),
         "audio": {"silent": "true"}}, daemon=True).start()
-
 
 def desligar():
     if not ativo.is_set():
@@ -190,12 +168,10 @@ def clicking():
         pydirectinput.click()
         time.sleep(velocidade)
 
-
 keyboard.add_hotkey("f7", alternar)
 keyboard.add_hotkey("enter", definir_velocidade)
 
 thread_click = threading.Thread(target=clicking, daemon=True)
 thread_click.start()
-
 
 janela.mainloop()
