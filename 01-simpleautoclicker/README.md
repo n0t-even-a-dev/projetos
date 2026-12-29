@@ -14,3 +14,4 @@ Simple Autoclicker by rato
 
 
 código fonte aqui, tem o .exe em releases
+último código escrito realmente sem ia por mim, daqui pra frente será só vibe e o codas
