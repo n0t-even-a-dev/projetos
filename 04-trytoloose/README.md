@@ -1,4 +1,4 @@
-########## Stupid Chess by rato (vibecoded) ###########
+########## trytoloose by rato (vibecoded) ###########
 
 
 
