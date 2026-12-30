@@ -14,5 +14,4 @@ Simple Autoclicker by rato
 
 
 código fonte aqui, tem o .exe em releases
-
 código feito completamente sem a ajuda de IA

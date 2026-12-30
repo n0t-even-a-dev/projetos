@@ -1,6 +1,6 @@
 Creep - Radiohead em python
 
-#Apenas um código estúpido que toca Creep, feito pra aprendizado
+#Apenas um código que toca Creep, feito pra aprendizado
 #Código velho e mal revisado, espere inconsistências
 
 (Atualizações):
@@ -14,3 +14,4 @@ Creep - Radiohead em python
 
 
 código fonte aqui, tem o .exe em releases
+código feito 100% sem ajuda de IA
